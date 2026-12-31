@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYBZ | Free Music</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <h1 class="logo">VYBZ<span>.</span></h1>
+
+    <nav>
+      <a href="#" class="active" data-page="home">⌂ Home</a>
+      <a href="#" data-page="search">⌕ Search</a>
+      <a href="#" data-page="library">♫ Your Library</a>
+      <a href="#" data-page="liked">♥ Liked Songs</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <h3>YOUR MUSIC</h3>
+      <button id="newPlaylist">＋ Create Playlist</button>
+      <div id="playlistLinks"></div>
+    </div>
+
+    <div class="sidebar-footer">VYBZ MUSIC PLAYER<br>Free music experience</div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="arrows">
+        <button onclick="history.back()">‹</button>
+        <button onclick="history.forward()">›</button>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" placeholder="What do you want to play?">
+      </div>
+
+      <div class="profile">V</div>
+    </header>
+
+    <section id="homePage" class="page">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">YOUR MUSIC. YOUR VIBE.</p>
+          <h2>Feel the<br><span>VYBZ.</span></h2>
+          <p>Your music starts here.</p>
+          <button class="purple-btn" onclick="showPage('search')">Explore Music</button>
+        </div>
+        <div class="hero-art">♫</div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Recently Added</h2>
+        <span id="trackCount">0 songs</span>
+      </div>
+
+      <div class="music-grid" id="homeTracks"></div>
+
+      <div class="section-heading">
+        <h2>Your Collection</h2>
+      </div>
+
+      <div class="quick-links">
+        <div class="quick-card" onclick="showPage('liked')">♥ <span>Liked Songs</span></div>
+        <div class="quick-card" onclick="showPage('library')">♫ <span>Your Library</span></div>
+      </div>
+    </section>
+
+    <section id="searchPage" class="page hidden">
+      <h2 class="page-title">Search Music</h2>
+      <p class="muted">Find your favourite songs.</p>
+
+      <div class="large-search">
+        <input id="mainSearch" placeholder="Search songs or artists...">
+      </div>
+
+      <div class="section-heading">
+        <h2>Search Results</h2>
+      </div>
+      <div id="searchResults" class="track-list"></div>
+
+      <button class="purple-btn" id="youtubeSearch">
+        Search YouTube for music ↗
+      </button>
+    </section>
+
+    <section id="libraryPage" class="page hidden">
+      <h2 class="page-title">Your Library</h2>
+      <p class="muted">All your saved music in one place.</p>
+      <div id="libraryTracks" class="track-list"></div>
+    </section>
+
+    <section id="likedPage" class="page hidden">
+      <div class="liked-banner">
+        <div class="liked-icon">♥</div>
+        <div>
+          <p>YOUR COLLECTION</p>
+          <h2>Liked Songs</h2>
+          <span id="likedCount">0 songs</span>
+        </div>
+      </div>
+      <div id="likedTracks" class="track-list"></div>
+    </section>
+
+    <section id="playlistPage" class="page hidden">
+      <h2 class="page-title" id="playlistTitle">Playlist</h2>
+      <div id="playlistTracks" class="track-list"></div>
+    </section>
+
+    <section class="add-music">
+      <h2>＋ Add Music to VYBZ</h2>
+      <p class="muted">Add a YouTube video or music video that can be embedded.</p>
+
+      <input id="songTitle" placeholder="Song title">
+      <input id="songArtist" placeholder="Artist name">
+      <input id="songUrl" placeholder="Paste YouTube URL">
+      <button class="purple-btn" id="addSong">Add to VYBZ</button>
+      <p id="addMessage"></p>
+    </section>
+
+  </main>
+</div>
+
+<footer class="player">
+  <div class="now-playing">
+    <div class="mini-art">♫</div>
+    <div>
+      <strong id="currentTitle">Choose a song</strong>
+      <small id="currentArtist">VYBZ MUSIC</small>
+    </div>
+    <button id="likeCurrent" title="Like song">♡</button>
+  </div>
+
+  <div class="player-center">
+    <div class="controls">
+      <button id="previous">⏮</button>
+      <button id="playPause" class="play-button">▶</button>
+      <button id="next">⏭</button>
+    </div>
+    <div class="progress-area">
+      <span id="currentTime">0:00</span>
+      <input id="progress" type="range" min="0" max="100" value="0">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <div class="volume-area">
+    <span>🔊</span>
+    <input id="volume" type="range" min="0" max="100" value="70">
+  </div>
+</footer>
+
+<div id="youtubePlayer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
